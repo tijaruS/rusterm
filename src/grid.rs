@@ -17,6 +17,9 @@ impl Grid {
             col: 0,
         }
     }
+    pub fn cell(&self, row: usize, col: usize) -> char {
+        self.cells[row][col]
+    }
     pub fn line(&self, row: usize) -> String {
         self.cells[row]
             .iter()
@@ -83,6 +86,12 @@ impl Perform for Grid {
                 self.col = second.max(1).min(COLS) - 1;
             }
             'J' => match first {
+                0 => self.erase(here, line * COLS),
+                1 => self.erase(line, here + 1),
+                2 => self.erase(line, line * COLS),
+                _ => {}
+            },
+            'K' => match first {
                 0 => self.erase(here, line + COLS),
                 1 => self.erase(line, here + 1),
                 2 => self.erase(line, line + COLS),
